@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - Your Name</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .skills-hero {
+            padding: 100px 0 50px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skills-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="hexagons" width="50" height="43.4" patternUnits="userSpaceOnUse"><polygon points="24.8,22 37.3,29.2 37.3,43.4 24.8,50.6 12.3,43.4 12.3,29.2" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23hexagons)"/></svg>');
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .skills-hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .skills-hero p {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Skills Overview */
+        .skills-overview {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            margin: 0 20px 30px;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: slideUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .overview-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+
+        .stat-card:hover::before {
+            animation: shine 0.6s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Skills Categories */
+        .skills-categories {
+            margin-bottom: 50px;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #667eea;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-button.active,
+        .tab-button:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: #667eea;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .skill-info h3 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .skill-level {
+            font-size: 0.9rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .skill-progress {
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            background: #f0f0f0;
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 2s ease-in-out;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .skill-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #e9ecef;
+        }
+
+        /* Experience Level Indicators */
+        .experience-indicators {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            margin: 0 20px 30px;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .experience-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .experience-level {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .beginner {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+
+        .intermediate {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+        }
+
+        .advanced {
+            background: linear-gradient(135deg, #dc3545, #e83e8c);
+        }
+
+        .expert {
+            background: linear-gradient(135deg, #6f42c1, #667eea);
+        }
+
+        .experience-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .experience-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Certifications Section */
+        .certifications {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            margin: 0 20px 50px;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #333;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .cert-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .cert-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .cert-issuer {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .cert-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .skills-hero {
+                padding: 80px 0 40px;
+            }
+
+            .skills-overview,
+            .experience-indicators,
+            .certifications {
+                margin: 0 10px 20px;
+                padding: 30px 20px;
+            }
+
+            .overview-stats {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .stat-card {
+                padding: 20px;
+            }
+
+            .stat-icon {
+                font-size: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .skill-card {
+                padding: 25px;
+            }
+
+            .category-tabs {
+                gap: 8px;
+            }
+
+            .tab-button {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+
+            .experience-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skills-hero {
+                padding: 60px 0 30px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .skill-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .skill-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .overview-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation for progress bars */
+        .skill-card.animate .progress-fill {
+            animation: fillProgress 2s ease-in-out;
+        }
+
+        @keyframes fillProgress {
+            0% { width: 0%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <%- include('navbar')%>
+    </header>
+    <section class="skills-hero">
+        <div class="container">
+            <h1>My Skills</h1>
+            <p>A comprehensive overview of my technical expertise and professional abilities</p>
+        </div>
+    </section>
+
+    <section class="skills-overview">
+        <div class="overview-stats">
+            <div class="stat-card">
+                <span class="stat-icon">💻</span>
+                <span class="stat-number">15+</span>
+                <span class="stat-label">Programming Languages</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">🛠️</span>
+                <span class="stat-number">25+</span>
+                <span class="stat-label">Tools & Frameworks</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">🏆</span>
+                <span class="stat-number">8</span>
+                <span class="stat-label">Certifications</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">⭐</span>
+                <span class="stat-number">3+</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+        </div>
+
+        <div class="skills-categories">
+            <div class="category-tabs">
+                <button class="tab-button active" onclick="showCategory('frontend')">Frontend</button>
+                <button class="tab-button" onclick="showCategory('backend')">Backend</button>
+                <button class="tab-button" onclick="showCategory('database')">Database</button>
+                <button class="tab-button" onclick="showCategory('tools')">Tools & DevOps</button>
+            </div>
+
+            <div class="skills-grid" id="skills-container">
+                <!-- Frontend Skills -->
+                <div class="skill-card frontend">
+                    <div class="skill-header">
+                        <div class="skill-icon">⚛️</div>
+                        <div class="skill-info">
+                            <h3>React</h3>
+                            <span class="skill-level">Expert</span>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <p class="skill-description">
+                        Advanced knowledge of React ecosystem including hooks, context API, and state management libraries.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">JSX</span>
+                        <span class="skill-tag">Redux</span>
+                        <span class="skill-tag">Next.js</span>
+                        <span class="skill-tag">React Router</span>
+                    </div>
+                </div>
+
+                <div class="skill-card frontend">
+                    <div class="skill-header">
+                        <div class="skill-icon">🟨</div>
+                        <div class="skill-info">
+                            <h3>JavaScript</h3>
+                            <span class="skill-level">Expert</span>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                    <p class="skill-description">
+                        Proficient in modern JavaScript (ES6+), asynchronous programming, and browser APIs.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">ES6+</span>
+                        <span class="skill-tag">Async/Await</span>
+                        <span class="skill-tag">DOM API</span>
+                        <span class="skill-tag">TypeScript</span>
+                    </div>
+                </div>
+
+                <div class="skill-card frontend">
+                    <div class="skill-header">
+                        <div class="skill-icon">🎨</div>
+                        <div class="skill-info">
+                            <h3>CSS3</h3>
+                            <span class="skill-level">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <p class="skill-description">
+                        Expert in modern CSS including Flexbox, Grid, animations, and responsive design principles.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Flexbox</span>
+                        <span class="skill-tag">Grid</span>
+                        <span class="skill-tag">SASS</span>
+                        <span class="skill-tag">Tailwind</span>
+                    </div>
+                </div>
+
+                <!-- Backend Skills -->
+                <div class="skill-card backend" style="display: none;">
+                    <div class="skill-header">
+                        <div class="skill-icon">🟢</div>
+                        <div class="skill-info">
+                            <h3>Node.js</h3>
+                            <span class="skill-level">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <p class="skill-description">
+                        Building scalable server-side applications with Express.js and various Node.js frameworks.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Express.js</span>
+                        <span class="skill-tag">NPM</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">Middleware</span>
+                    </div>
+                </div>
+
+                <div class="skill-card backend" style="display: none;">
+                    <div class="skill-header">
+                        <div class="skill-icon">🐍</div>
+                        <div class="skill-info">
+                            <h3>Python</h3>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                    <p class="skill-description">
+                        Backend development with Django and Flask, data analysis, and automation scripting.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">Flask</span>
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">APIs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience-indicators">
+        <h2 class="section-title">Experience Level</h2>
+        <div class="experience-grid">
+            <div class="experience-item">
+                <div class="experience-level expert">5</div>
+                <h3 class="experience-title">Expert</h3>
+                <p class="experience-count">5 Technologies</p>
+            </div>
+            <div class="experience-item">
+                <div class="experience-level advanced">8</div>
+                <h3 class="experience-title">Advanced</h3>
+                <p class="experience-count">8 Technologies</p>
+            </div>
+            <div class="experience-item">
+                <div class="experience-level intermediate">10</div>
+                <h3 class="experience-title">Intermediate</h3>
+                <p class="experience-count">10 Technologies</p>
+            </div>
+            <div class="experience-item">
+                <div class="experience-level beginner">7</div>
+                <h3 class="experience-title">Learning</h3>
+                <p class="experience-count">7 Technologies</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="certifications">
+        <h2 class="section-title">Certifications</h2>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <h3 class="cert-name">AWS Certified Developer</h3>
+                <p class="cert-issuer">Amazon Web Services</p>
+                <p class="cert-date">Issued: 2023</p>
+            </div>
+            <div class="cert-card">
+                <h3 class="cert-name">React Developer Certification</h3>
+                <p class="cert-issuer">Meta (Facebook)</p>
+                <p class="cert-date">Issued: 2023</p>
+            </div>
+            <div class="cert-card">
+                <h3 class="cert-name">Google Cloud Professional</h3>
+                <p class="cert-issuer">Google Cloud Platform</p>
+                <p class="cert-date">Issued: 2022</p>
+            </div>
+            <div class="cert-card">
+                <h3 class="cert-name">JavaScript Algorithms</h3>
+                <p class="cert-issuer">FreeCodeCamp</p>
+                <p class="cert-date">Issued: 2022</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showCategory(category) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Hide all skill cards
+            document.querySelectorAll('.skill-card').forEach(card => {
+                card.style.display = 'none';
+            });
+            
+            // Show cards for selected category
+            document.querySelectorAll(`.skill-card.${category}`).forEach(card => {
+                card.style.display = 'block';
+                card.classList.add('animate');
+            });
+            
+            // If no specific cards for category, show sample cards
+            if (category === 'database') {
+                showDatabaseSkills();
+            } else if (category === 'tools') {
+                showToolsSkills();
+            }
+        }
+
+        function showDatabaseSkills() {
+            const container = document.getElementById('skills-container');
+            const databaseHTML = `
+                <div class="skill-card database">
+                    <div class="skill-header">
+                        <div class="skill-icon">🍃</div>
+                        <div class="skill-info">
+                            <h3>MongoDB</h3>
+                            <span class="skill-level">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <p class="skill-description">
+                        NoSQL database design, aggregation pipelines, and performance optimization.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Mongoose</span>
+                        <span class="skill-tag">Aggregation</span>
+                        <span class="skill-tag">Indexing</span>
+                    </div>
+                </div>
+                <div class="skill-card database">
+                    <div class="skill-header">
+                        <div class="skill-icon">🐘</div>
+                        <div class="skill-info">
+                            <h3>PostgreSQL</h3>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    <p class="skill-description">
+                        Relational database design, complex queries, and stored procedures.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Joins</span>
+                        <span class="skill-tag">Optimization</span>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = databaseHTML;
+        }
+
+        function showToolsSkills() {
+            const container = document.getElementById('skills-container');
+            const toolsHTML = `
+                <div class="skill-card tools">
+                    <div class="skill-header">
+                        <div class="skill-icon">🐙</div>
+                        <div class="skill-info">
+                            <h3>Git & GitHub</h3>
+                            <span class="skill-level">Expert</span>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <p class="skill-description">
+                        Version control, branching strategies, and collaborative development workflows.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Version Control</span>
+                        <span class="skill-tag">Branching</span>
+                        <span class="skill-tag">CI/CD</span>
+                    </div>
+                </div>
+                <div class="skill-card tools">
+                    <div class="skill-header">
+                    `
+        }
